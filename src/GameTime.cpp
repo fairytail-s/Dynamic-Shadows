@@ -23,7 +23,7 @@ constexpr const char* kGetTimeSignature =
 constexpr const char* kGetTimeTailSignature =
     "? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? 55 D0 3B D5 ? ? ? F9 ? ? ? F8 ? ? ? F9 ? ? ? F9 00 01 3F D6 ? ? ? F9";
 constexpr const char* kGame = "libminecraftpe.so";
-constexpr std::chrono::seconds kInitialDelay{4};
+constexpr std::chrono::seconds kInitialDelay{1};
 
 using GetTimeFn = int (*)(void*);
 std::atomic<void*> gOriginal{nullptr};
@@ -60,7 +60,6 @@ Attempt tryInstall() {
     if (!gameLoaded()) return Attempt::NotLoaded;
     (void)player::installHooks();
     auto match = elf::findUniqueExecutablePattern(kGame, kGetTimeSignature);
-    if (match.matches != 1 || !match.address) match = elf::findUniqueExecutablePattern(kGame, kGetTimeTailSignature);
     if (match.matches != 1 || !match.address) {
         return Attempt::NotFound;
     }
